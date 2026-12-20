@@ -1,0 +1,187 @@
+{
+  "trace_url": "https://eu.smith.langchain.com/o/8314f6a5-6538-4297-8912-200e41ec85de/projects/p/79c0302c-43b3-4337-ba85-abea727fe929/r/00000000-0000-0000-af1d-dbd9dd329b94?poll=true",
+  "trace": {
+    "name": "crewai_sales_dashboard",
+    "run_type": "chain",
+    "latency_s": 181.701,
+    "total_tokens": 87692,
+    "error": null,
+    "children": [
+      {
+        "name": "crewai.workflow",
+        "run_type": "chain",
+        "latency_s": 181.155,
+        "total_tokens": 87692,
+        "error": null,
+        "children": [
+          {
+            "name": "Запит керівника продажів: Зроби огляд продажів за квартал 2026-Q3: виручк",
+            "run_type": "chain",
+            "latency_s": 180.827,
+            "total_tokens": 87692,
+            "error": null,
+            "children": [
+              {
+                "name": "Supervisor.agent",
+                "run_type": "llm",
+                "latency_s": 180.812,
+                "total_tokens": 87692,
+                "error": null,
+                "children": [
+                  {
+                    "name": "openai.chat",
+                    "run_type": "llm",
+                    "latency_s": 4.27,
+                    "total_tokens": 1342,
+                    "error": null,
+                    "children": []
+                  },
+                  {
+                    "name": "Data Loader.agent",
+                    "run_type": "llm",
+                    "latency_s": 14.725,
+                    "total_tokens": 4461,
+                    "error": null,
+                    "children": [
+                      {
+                        "name": "openai.chat",
+                        "run_type": "llm",
+                        "latency_s": 3.278,
+                        "total_tokens": 1200,
+                        "error": null,
+                        "children": []
+                      },
+                      {
+                        "name": "openai.chat",
+                        "run_type": "llm",
+                        "latency_s": 11.361,
+                        "total_tokens": 3261,
+                        "error": null,
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "name": "openai.chat",
+                    "run_type": "llm",
+                    "latency_s": 3.761,
+                    "total_tokens": 2941,
+                    "error": null,
+                    "children": []
+                  },
+                  {
+                    "name": "Sales Analyst.agent",
+                    "run_type": "llm",
+                    "latency_s": 85.88,
+                    "total_tokens": 19004,
+                    "error": null,
+                    "children": [
+                      {
+                        "name": "openai.chat",
+                        "run_type": "llm",
+                        "latency_s": 3.301,
+                        "total_tokens": 1981,
+                        "error": null,
+                        "children": []
+                      },
+                      {
+                        "name": "openai.chat",
+                        "run_type": "llm",
+                        "latency_s": 25.54,
+                        "total_tokens": 5479,
+                        "error": null,
+                        "children": []
+                      },
+                      {
+                        "name": "openai.chat",
+                        "run_type": "llm",
+                        "latency_s": 56.881,
+                        "total_tokens": 11544,
+                        "error": null,
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "name": "openai.chat",
+                    "run_type": "llm",
+                    "latency_s": 3.769,
+                    "total_tokens": 8326,
+                    "error": null,
+                    "children": []
+                  },
+                  {
+                    "name": "Anomaly Detector.agent",
+                    "run_type": "llm",
+                    "latency_s": 43.355,
+                    "total_tokens": 17166,
+                    "error": null,
+                    "children": [
+                      {
+                        "name": "openai.chat",
+                        "run_type": "llm",
+                        "latency_s": 5.319,
+                        "total_tokens": 2527,
+                        "error": null,
+                        "children": []
+                      },
+                      {
+                        "name": "openai.chat",
+                        "run_type": "llm",
+                        "latency_s": 10.119,
+                        "total_tokens": 4621,
+                        "error": null,
+                        "children": []
+                      },
+                      {
+                        "name": "openai.chat",
+                        "run_type": "llm",
+                        "latency_s": 27.733,
+                        "total_tokens": 10018,
+                        "error": null,
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "name": "openai.chat",
+                    "run_type": "llm",
+                    "latency_s": 6.349,
+                    "total_tokens": 12369,
+                    "error": null,
+                    "children": []
+                  },
+                  {
+                    "name": "Report Reviewer.agent",
+                    "run_type": "llm",
+                    "latency_s": 8.268,
+                    "total_tokens": 4222,
+                    "error": null,
+                    "children": [
+                      {
+                        "name": "openai.chat",
+                        "run_type": "llm",
+                        "latency_s": 8.22,
+                        "total_tokens": 4222,
+                        "error": null,
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "name": "openai.chat",
+                    "run_type": "llm",
+                    "latency_s": 10.297,
+                    "total_tokens": 17861,
+                    "error": null,
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

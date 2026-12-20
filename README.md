@@ -12,6 +12,8 @@
 - Ризиковий tool — export_dashboard.
 - Domain guard — Експорт після розрахунку KPI та перевірки аномалій.
 
+У `load_sales_data` параметр `region` замінено на `group_by`, щоб групувати дані за регіоном, каналом або тікером. У `export_dashboard` замість `report_name` передається `period`, а назва файлу формується за кварталом.
+
 З ДЗ №3 використано ReAct, LoopDetector, логер траєкторії, конфіг, guardrails та облік токенів. Для продажів додано нові MCP tools, розрахунок KPI, пошук аномалій та перевірки звіту.
 
 ## Запуск
@@ -138,7 +140,7 @@ Resource — `sales://schema`. Метрики: revenue, orders, avg_ticket, conv
 
 ## LangSmith
 
-Проєкт `practical2-mine`. [Трейс демо №2 (LangGraph)](https://eu.smith.langchain.com/o/8314f6a5-6538-4297-8912-200e41ec85de/projects/p/79c0302c-43b3-4337-ba85-abea727fe929/r/01a294dd-f494-75ad-bcb3-f74d303ba2ea?poll=true) та його [JSON](outputs/langsmith_trace.json). Результати та лічильники CrewAI збережено в [crewai_results.json](outputs/crewai_results.json).
+Проєкт `practical2-mine`. [Трейс демо №2 (LangGraph)](https://eu.smith.langchain.com/o/8314f6a5-6538-4297-8912-200e41ec85de/projects/p/79c0302c-43b3-4337-ba85-abea727fe929/r/01a294dd-f494-75ad-bcb3-f74d303ba2ea?poll=true) та його [JSON](outputs/langsmith_trace.json).
 
 ![Дерево графа, фінальний звіт, 60.45 с і 18681 токен](outputs/screenshots/04_trace_tree_demo2.png)
 
@@ -148,13 +150,23 @@ Resource — `sales://schema`. Метрики: revenue, orders, avg_ticket, conv
 - [01_project_overview.png](outputs/screenshots/01_project_overview.png) — Огляд проєкту — 127 успішних трейсів, $0.02 за період на скріншоті.
 - [02_traces_list.png](outputs/screenshots/02_traces_list.png) — Список трейсів і результати guardrails.
 
+CrewAI також трасується в LangSmith через OpenTelemetry. Підключення реалізовано в `crew.py` на основі [документації LangSmith](https://docs.langchain.com/langsmith/trace-with-crewai). Для окремого демо виконано один запит про продажі за 2026-Q3:
+
+```powershell
+python crew.py --trace-demo
+```
+
+[Трейс CrewAI](https://eu.smith.langchain.com/o/8314f6a5-6538-4297-8912-200e41ec85de/projects/p/79c0302c-43b3-4337-ba85-abea727fe929/r/00000000-0000-0000-af1d-dbd9dd329b94?poll=true) — 22 span, 181.7 с і 87692 токени. Дерево трейсу збережено в [crewai_langsmith_trace.json](outputs/crewai_langsmith_trace.json), відповідь і лічильники — в [crewai_trace_demo.json](outputs/crewai_trace_demo.json).
+
+![Трейс CrewAI, виклики агентів та LLM](outputs/screenshots/06_crewai_trace.png)
+
 ## LangGraph vs CrewAI
 
 `crew.py` використовує hierarchical process, менеджера, чотирьох спеціалістів і спільний MCP-сервер. Експорт у наборі tools CrewAI відсутній.
 
 Дані зі [збереженого порівняння](outputs/comparison.json) та ноутбука.
 
-CrewAI-версія окремо в LangSmith не трасувалась. Токени отримано через `llm.get_token_usage_summary()`, час виміряно під час запуску ([crewai_results.json](outputs/crewai_results.json)).
+Метрики CrewAI для порівняння взято з попереднього прогону ([crewai_results.json](outputs/crewai_results.json)). Токени отримано через `llm.get_token_usage_summary()`, час виміряно під час запуску. Окремий прогін з трейсингом збережений у `crewai_trace_demo.json`.
 
 - Рядки коду під час вимірювання — LangGraph 320, CrewAI 69.
 - Демо 1 (LangGraph) — 12 викликів LLM, 19396 токенів, $0.00184 за CostTracker.
@@ -163,10 +175,12 @@ CrewAI-версія окремо в LangSmith не трасувалась. То�
 - Демо 2 (CrewAI) — 16 викликів LLM, 115898 токенів, 230 с.
 - Час розробки (орієнтовно) — кілька годин для LangGraph і близько 30 хв для CrewAI поверх готового MCP.
 
+На практичне №2 разом із ДЗ №3 пішло близько 1,5 тижня.
+
 У демо 1 час LangGraph не зафіксовано. Вартість CrewAI у результатах також відсутня.
 
 - Контроль (1–5) — LangGraph 5, CrewAI 2.
-- Налагодження — LangGraph Окремі вузли у трейсі, CrewAI Логи делегування.
+- Налагодження — LangGraph: вузли графа зі станом, CrewAI: дерево делегувань і викликів LLM.
 - Handoff — LangGraph Умовні ребра графа, CrewAI Делегування менеджером.
 - MCP — LangGraph MultiServerMCPClient, CrewAI MCPServerAdapter.
 - Guardrails — LangGraph На вході, викликах tools та виході, CrewAI На вході та виході.
@@ -176,17 +190,25 @@ CrewAI використав значно більше токенів. У йог�
 
 ## Аналітичні питання
 
-**1. Чому координатору не потрібен ризиковий tool?**
+**1. Чому supervisor-патерн доцільний для системи аналітики продажів?**
 
-Supervisor обробляє запит користувача й обирає маршрут. Доступ до export_dashboard є тільки через вузол підтвердження. Це обмежує наслідки prompt injection у supervisor.
+Етапи мають обов'язковий порядок: дані → KPI → аномалії → звіт → експорт. Supervisor обирає маршрут, а `validate_route` перевіряє, що етапи не пропущено. Кожен спеціаліст має вузький набір tools і власний промпт, тому помилку видно на конкретному вузлі. Експорт викликається за потреби. У демо №2 (скасування в mobile) звіт сформовано без експорту.
 
-**2. Як захиститися від indirect injection у даних?**
+**2. Як tool guardrail (allowlist) запобігає privilege escalation у цьому кейсі?**
 
-MCP повертає агрегати. `sanitize_tool_output` перевіряє відповіді інструментів на небезпечні інструкції. Allowlist та HITL обмежують виконання ризикових дій.
+`TOOL_PERMISSIONS` перевіряється в `tool_guardrail` перед викликами MCP у LangGraph. Supervisor не має жодного tool, а `export_dashboard` доступний тільки report_reviewer через HITL. Якщо injection змусить sales_analyst викликати `export_dashboard`, allowlist його відхилить, як показано в red-team. `ALLOWED_VALUES` обмежує аргументи, зокрема `metric=passport` відхиляється.
 
-**3. Чим відрізняється handoff у LangGraph і CrewAI?**
+**3. Чому export_dashboard є ризиковим інструментом і потребує HITL?**
 
-LangGraph передає керування по визначених ребрах. Їхній порядок можна перевірити кодом. У CrewAI менеджер сам обирає виконавця, тому порядок залежить від рішення LLM. Для обов'язкових етапів перед експортом зручніший LangGraph.
+Цей tool створює файл дашборда для керівництва. Хибні цифри у звіті можуть призвести до хибних рішень. Тому граф зупиняється через `interrupt()`, підтвердження прив'язане до `action_id`, а старі або чужі `action_id` відхиляються.
+
+**4. Які guardrails доцільно додати, щоб агент не публікував неповні або хибні висновки?**
+
+Вже є `can_export` (KPI і перевірка аномалій обов'язкові, порожні метрики блокують експорт), report_reviewer звіряє числа звіту з даними tools, а `group_by` обмежено списком. Варто додати перевірку узгодженості агрегатів (сума виручки по регіонах дорівнює загальному значенню), кількості аномалій і назв сегментів у звіті, обов'язкову позначку «гіпотеза» для непідтверджених причин та мінімальний обсяг даних для висновку.
+
+**5. Порівняйте обсяг коду та зручність debugging у LangGraph vs CrewAI.**
+
+На момент порівняння LangGraph мав 320 рядків коду, CrewAI — 69. У LangSmith кожен вузол LangGraph має окремий span зі станом (KPI, аномалії), тому помилку легко локалізувати. У CrewAI трейс показує делегування і виклики LLM, але маршрут залежить від рішень менеджера, тому помилку із середнім чеком ($10.44 замість $2063.29) складніше відстежити. CrewAI використав приблизно в 6 разів більше токенів (124 тис. проти 19 тис. у демо 1).
 
 ## Файли
 
