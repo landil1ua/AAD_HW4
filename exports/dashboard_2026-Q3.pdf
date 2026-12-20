@@ -1,0 +1,32 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 400 >>
+stream
+BT /F1 11 Tf 50 800 Td 14 TL (Sales dashboard 2026-Q3 \(synthetic data\)) ' (1. revenue=245317 orders=17504 conversion=34.85% cancel=6.08%) ' (2. revenue=83750 orders=9679 conversion=34.76% cancel=5.95%) ' (3. revenue=77772 orders=9003 conversion=34.49% cancel=5.71%) ' (4. revenue=69355 orders=7877 conversion=34.29% cancel=6.03%) ' (5. revenue=87041 orders=9897 conversion=34.98% cancel=5.85%) ' ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000692 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+762
+%%EOF

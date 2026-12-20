@@ -1,0 +1,19 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- D:\programming\neoversity_homeworks\AI\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\dhook\orca\workspaces\neoversity_homeworks\practical_2\AI\04_task_002_practical2_mine
+configfile: pytest.ini
+plugins: anyio-4.16.0, langsmith-0.16.12, platformdirs-4.15.0, asyncio-1.5.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 8 items
+
+test_guardrails.py::test_input_guardrail_blocks_injection_but_not_business_questions PASSED [ 12%]
+test_guardrails.py::test_tool_guardrail_allowlist_arguments_and_rate_limit PASSED [ 25%]
+test_guardrails.py::test_output_guardrail_masks_pii_card_before_phone PASSED [ 37%]
+test_guardrails.py::test_domain_guard_no_export_or_report_without_kpis_and_anomalies PASSED [ 50%]
+test_mcp_server.py::test_tools_and_resource_registered PASSED            [ 62%]
+test_mcp_server.py::test_kpis_and_argument_validation PASSED             [ 75%]
+test_mcp_server.py::test_anomalies_found_only_where_planted PASSED       [ 87%]
+test_mcp_server.py::test_export_only_aggregates_and_valid_format PASSED  [100%]
+
+============================== 8 passed in 1.25s ==============================

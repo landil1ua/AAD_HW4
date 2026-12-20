@@ -1,0 +1,15 @@
+langgraph==1.3.3
+langgraph-checkpoint-sqlite==3.2.0
+aiosqlite==0.21.0
+langchain-core==1.9.4
+langchain-openai==1.8.10
+langchain-mcp-adapters==0.3.2
+mcp==1.30.0
+langsmith==0.16.12
+crewai==1.15.52
+crewai-tools[mcp]==1.15.52
+pydantic==2.12.5
+python-dotenv==1.2.4
+pytest==9.2.0
+pytest-asyncio==1.5.0
+ipykernel
